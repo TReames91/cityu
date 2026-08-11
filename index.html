@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microsoft Excel Instructor | Year Up United</title>
+  <style>
+    /* CSS Variables & Global Reset */
+    :root {
+      --primary-blue: #003366;
+      --excel-green: #107c41;
+      --excel-green-hover: #0b582e;
+      --accent-blue: #0066cc;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --bg-light: #f8f9fa;
+      --bg-card: #ffffff;
+      --border-color: #e9ecef;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: #f4f6f8;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--primary-blue);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: #66b2ff;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #66b2ff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #001a33 100%);
+      color: white;
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #d0e1f9;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-excel {
+      background-color: var(--excel-green);
+      color: white;
+    }
+
+    .btn-excel:hover {
+      background-color: var(--excel-green-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.4);
+      margin-left: 0.75rem;
+    }
+
+    .btn-outline:hover {
+      border-color: white;
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--primary-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background-color: #e8f5e9;
+      color: var(--excel-green);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1.25rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      color: var(--primary-blue);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Assignments Section Styling */
+    .assignment-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: white;
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--excel-green);
+      border-radius: 8px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .assignment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+
+    .badge-active {
+      background-color: #e8f5e9;
+      color: var(--excel-green);
+    }
+
+    .badge-upcoming {
+      background-color: #e2e8f0;
+      color: var(--text-muted);
+    }
+
+    .assignment-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .assignment-meta span {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .btn-card {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--primary-blue);
+      color: white;
+      padding: 0.65rem 0;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-top: 1.25rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-card:hover {
+      background-color: var(--accent-blue);
+    }
+
+    /* Interactive Formula Helper Tool */
+    .tool-section {
+      background-color: white;
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box:focus {
+      border-color: var(--excel-green);
+    }
+
+    .formula-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .formula-item {
+      padding: 1.25rem;
+      background-color: var(--bg-light);
+      border-left: 4px solid var(--excel-green);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .formula-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .formula-name {
+      font-weight: 700;
+      color: var(--primary-blue);
+      font-family: monospace;
+      font-size: 1.1rem;
+    }
+
+    .formula-tag {
+      background-color: #e2e8f0;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Quick Assessment Quiz */
+    .quiz-container {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+      margin-top: 2rem;
+    }
+
+    .quiz-option {
+      display: block;
+      padding: 0.8rem 1rem;
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin: 0.5rem 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-option:hover {
+      background-color: #e8f4fc;
+      border-color: var(--accent-blue);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 6px;
+      display: none;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-blue);
+      color: #a0aec0;
+      padding: 3rem 0 1.5rem;
+      border-top: 4px solid var(--excel-green);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-info h4 {
+      color: white;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-links-list a {
+      color: #a0aec0;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links-list a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-links { display: none; }
+      .btn-outline { margin-left: 0; margin-top: 0.5rem; display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo">
+        📊 <span>Excel</span>Instructor
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#assignments">Assignments</a></li>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#helper">Formula Reference</a></li>
+        <li><a href="#practice">Self Check</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Year Up United • Workforce Development</span>
+      <h1>Mastering Microsoft Excel for Corporate Success</h1>
+      <p>Empowering Year Up United scholars with market-ready data analysis, automation skills, and business spreadsheet fluency.</p>
+      <div>
+        <a href="#assignments" class="btn btn-excel">View Assignments</a>
+        <a href="#helper" class="btn btn-outline">Formula Cheat Sheet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container">
+    <h2 class="section-title">Teaching Philosophy</h2>
+    <p class="section-subtitle">Bridging talent with opportunity through practical excel literacy</p>
+    
+    <div class="card" style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 1.1rem; color: var(--text-dark); margin-bottom: 1rem;">
+        At <strong>Year Up United</strong>, our mission is to close the Opportunity Divide. As an Excel Instructor, my goal goes beyond teaching cell formatting—I help scholars gain the confidence to analyze data, streamline operations, and solve real-world corporate challenges on day one of their internships and careers.
+      </p>
+      <p style="color: var(--text-muted);">
+        Every lesson is hands-on, scenario-based, and aligned with financial, operational, and data analyst roles at top Fortune 500 partner companies.
+      </p>
+    </div>
+  </section>
+
+  <!-- Assignments Section -->
+  <section id="assignments" style="background-color: #ffffff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <h2 class="section-title">Scholar Assignments</h2>
+      <p class="section-subtitle">Access core lab instructions, downloadable starter workbooks, and submission details</p>
+
+      <div class="grid-2">
+        <!-- Assignment 1 Card -->
+        <div class="assignment-card">
+          <div>
+            <div class="assignment-header">
+              <h3>Assignment 1: Data Cleansing & Basic Formulas</h3>
+              <span class="badge badge-active">Active</span>
+            </div>
+            <div class="assignment-meta">
+              Focus: <span>SUM, AVERAGE, COUNTIF, Text-to-Columns</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Practice parsing messy raw client data, removing duplicates, and summarizing quarterly sales performance metrics using basic formulas and cell referencing.
+            </p>
+          </div>
+          <a href="assignment1.html" class="btn-card">Open Assignment 1 Instructions →</a>
+        </div>
+
+        <!-- Assignment 2 Card -->
+        <div class="assignment-card">
+          <div>
+            <div class="assignment-header">
+              <h3>Assignment 2: Advanced Lookups & PivotTables</h3>
+              <span class="badge badge-upcoming">Upcoming</span>
+            </div>
+            <div class="assignment-meta">
+              Focus: <span>XLOOKUP, VLOOKUP, PivotTables, Slicers</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Build a dynamic corporate dashboard by mapping employee IDs to payroll datasets with XLOOKUP and summarizing regional performance with PivotTables.
+            </p>
+          </div>
+          <a href="assignment2.html" class="btn-card">Open Assignment 2 Instructions →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum / Modules -->
+  <section id="curriculum" style="background-color: var(--bg-light);">
+    <div class="container">
+      <h2 class="section-title">Core Curriculum</h2>
+      <p class="section-subtitle">From foundation to advanced analytical frameworks</p>
+
+      <div class="grid-3">
+        <!-- Module 1 -->
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Spreadsheet Foundations</h3>
+          <p>Navigating the grid, keyboard shortcuts for speed, cell referencing ($A$1 absolute vs relative), data formatting, and basic function syntax (SUM, AVERAGE, COUNTIF).</p>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Data Lookup & Logic</h3>
+          <p>Mastering lookup functions (VLOOKUP, XLOOKUP, INDEX/MATCH) and nested logical statements (IF, AND, OR, SUMIFS) for automated data matching.</p>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>PivotTables & Summaries</h3>
+          <p>Aggregating large datasets into actionable insights using PivotTables, Calculated Fields, Slicers, and dynamic summary tables.</p>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="card">
+          <div class="card-icon">04</div>
+          <h3>Data Cleansing & Prep</h3>
+          <p>Text manipulation functions (LEFT, RIGHT, MID, CONCAT, TEXTSPLIT), removing duplicates, Data Validation rules, and Flash Fill techniques.</p>
+        </div>
+
+        <!-- Module 5 -->
+        <div class="card">
+          <div class="card-icon">05</div>
+          <h3>Dashboards & Visualization</h3>
+          <p>Building executive-ready charts, applying conditional formatting rules, and structuring clean visual layouts for business reporting.</p>
+        </div>
+
+        <!-- Module 6 -->
+        <div class="card">
+          <div class="card-icon">06</div>
+          <h3>Intro to Power Query & Automation</h3>
+          <p>Connecting external data sources, transforming unformatted inputs, and automating repetitive data cleaning workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Searchable Formula Helper -->
+  <section id="helper" class="container">
+    <h2 class="section-title">Quick Formula Reference Tool</h2>
+    <p class="section-subtitle">Search common functions taught in Year Up United modules</p>
+
+    <div class="tool-section">
+      <input type="text" id="formulaSearch" class="search-box" placeholder="Search formula name or function (e.g., XLOOKUP, IF, SUMIFS)...">
+      
+      <div id="formulaList" class="formula-list">
+        <!-- Formulas rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Self-Check Practice Quiz -->
+  <section id="practice" style="background-color: var(--bg-light);">
+    <div class="container" style="max-width: 700px;">
+      <h2 class="section-title">Scholar Skill Check</h2>
+      <p class="section-subtitle">Test your Excel knowledge with this quick interactive question</p>
+
+      <div class="quiz-container">
+        <h3 style="margin-bottom: 1rem; color: var(--primary-blue);" id="quizQuestion">
+          Question: Which function searches a range or an array, and returns an item corresponding to the first match it finds, working vertically or horizontally?
+        </h3>
+
+        <div id="quizOptions">
+          <div class="quiz-option" onclick="checkAnswer(this, false)">A) SUMIF</div>
+          <div class="quiz-option" onclick="checkAnswer(this, true)">B) XLOOKUP</div>
+          <div class="quiz-option" onclick="checkAnswer(this, false)">C) CONCATENATE</div>
+          <div class="quiz-option" onclick="checkAnswer(this, false)">D) COUNTA</div>
+        </div>
+
+        <div id="quizFeedback" class="quiz-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h4>Excel Instructor Portal</h4>
+          <p>Teaching Excellence at Year Up United</p>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem;">Empowering scholars through hands-on technical skills.</p>
+        </div>
+        <div>
+          <h4 style="color: white; margin-bottom: 0.75rem;">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="assignment1.html">Assignment 1: Basic Formulas</a></li>
+            <li><a href="assignment2.html">Assignment 2: Lookups & Pivots</a></li>
+            <li><a href="https://www.yearup.org" target="_blank" style="text-decoration: underline;">Year Up United Official Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; <span id="year"></span> Excel Instructor Site | Created for Year Up United Scholars
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded JavaScript -->
+  <script>
+    // Set dynamic current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dataset for Formula Reference Tool
+    const formulas = [
+      {
+        name: "=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])",
+        category: "Data Lookup",
+        desc: "Modern replacement for VLOOKUP. Searches a range and returns corresponding values horizontally or vertically."
+      },
+      {
+        name: "=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])",
+        category: "Data Lookup",
+        desc: "Looks up a key value in the leftmost column of a table and returns a value in the same row from a specified column."
+      },
+      {
+        name: "=SUMIFS(sum_range, criteria_range1, criteria1, ...)",
+        category: "Math & Logic",
+        desc: "Adds cells in a range that meet multiple specified criteria."
+      },
+      {
+        name: "=IF(logical_test, value_if_true, value_if_false)",
+        category: "Logic",
+        desc: "Checks whether a condition is met, returning one value if True and another value if False."
+      },
+      {
+        name: "=INDEX(array, row_num, [column_num])",
+        category: "Advanced Lookup",
+        desc: "Returns a value or reference to a value from within a table or range based on row and column indexes."
+      },
+      {
+        name: "=TEXTSPLIT(text, column_delimiter)",
+        category: "Text Manipulation",
+        desc: "Splits text strings by using column and row delimiters across columns and rows."
+      }
+    ];
+
+    // Render Formula List
+    function renderFormulas(filterText = "") {
+      const container = document.getElementById("formulaList");
+      container.innerHTML = "";
+
+      const filtered = formulas.filter(f => 
+        f.name.toLowerCase().includes(filterText.toLowerCase()) ||
+        f.category.toLowerCase().includes(filterText.toLowerCase()) ||
+        f.desc.toLowerCase().includes(filterText.toLowerCase())
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); text-align: center;">No formulas found matching "${filterText}".</p>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "formula-item";
+        div.innerHTML = `
+          <div class="formula-header">
+            <span class="formula-name">${item.name}</span>
+            <span class="formula-tag">${item.category}</span>
+          </div>
+          <p style="color: var(--text-dark); font-size: 0.95rem;">${item.desc}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Initialize Formula List & Add Event Listener
+    renderFormulas();
+    document.getElementById("formulaSearch").addEventListener("input", (e) => {
+      renderFormulas(e.target.value);
+    });
+
+    // Quiz Checking Logic
+    function checkAnswer(element, isCorrect) {
+      const feedback = document.getElementById("quizFeedback");
+      const allOptions = document.querySelectorAll(".quiz-option");
+
+      // Reset options display
+      allOptions.forEach(opt => {
+        opt.style.backgroundColor = "var(--bg-light)";
+        opt.style.borderColor = "var(--border-color)";
+      });
+
+      feedback.style.display = "block";
+
+      if (isCorrect) {
+        element.style.backgroundColor = "#d4edda";
+        element.style.borderColor = "#c3e6cb";
+        feedback.style.backgroundColor = "#d4edda";
+        feedback.style.color = "#155724";
+        feedback.textContent = "🎯 Correct! XLOOKUP is versatile and handles both vertical and horizontal lookups without column counting constraints.";
+      } else {
+        element.style.backgroundColor = "#f8d7da";
+        element.style.borderColor = "#f5c6cb";
+        feedback.style.backgroundColor = "#f8d7da";
+        feedback.style.color = "#721c24";
+        feedback.textContent = "❌ Not quite! Give it another try. Look for the modern function designed to replace VLOOKUP/HLOOKUP.";
+      }
+    }
+  </script>
+</body>
+</html>
